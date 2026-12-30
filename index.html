@@ -1,35 +1,40 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Площади фигур</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
-header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
-main{max-width:940px;margin:0 auto;padding:18px}
-h2{font-size:20px;margin:24px 0 10px;color:#17697F}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.fcard{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:12px 14px}
-.fcard b{display:block;font-size:15px;margin-bottom:4px}
-.f{font-family:ui-monospace,Consolas,monospace;font-size:15px;color:#17697F;margin:3px 0}
-.n{font-size:13px;color:#5b6b73}
-.q{font-size:15px;margin-bottom:8px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
-button:hover{border-color:#B8471C;color:#B8471C}
-input{font:inherit;padding:8px 10px;border:1px solid #E4E0D6;border-radius:10px;background:#fff}
-.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
-.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
-.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}
-.note{font-size:14px;color:#5b6b73;background:#f4f2ec;border-radius:10px;padding:12px 14px;margin:14px 0;line-height:1.6}</style></head>
-<body><header><h1>Площади фигур</h1><div class="sub">Формулы площадей с рисунками и 8 задач с числовой проверкой.</div></header>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Площади фигур</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0a0e1a;color:#e2e8f0;min-height:100vh}
+header{padding:36px 20px 20px;text-align:center;background:linear-gradient(180deg,#141b2d 0%,#0a0e1a 100%);border-bottom:1px solid #1e293b}
+h1{margin:0 0 8px;font-size:30px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:#94a3b8;font-size:14px;max-width:600px;margin:0 auto}
+main{max-width:940px;margin:0 auto;padding:20px 16px 40px}
+h2{font-size:20px;margin:22px 0 14px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.fcard{background:#141b2d;border:1px solid #1e293b;border-radius:12px;padding:14px 16px;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .25s ease,border-color .25s ease}
+.fcard:hover{transform:translateY(-3px);border-color:#3b82f6}
+.fcard b{display:block;font-size:15px;margin-bottom:6px}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:15px;color:#60a5fa;margin:4px 0}
+.n{font-size:13px;color:#94a3b8}
+.q{font-size:15px;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid #1e293b;background:#141b2d;color:#cbd5e1;border-radius:10px;padding:8px 16px;transition:all .25s ease}
+button:hover{border-color:#3b82f6;color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px rgba(59,130,246,.25)}
+input{font:inherit;padding:8px 12px;border:1px solid #1e293b;border-radius:10px;background:#0f1526;color:#e2e8f0;transition:border-color .25s ease}
+input:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+.fb{font-size:14px;margin-top:10px;display:none;background:#0f1526;border-left:3px solid #8b5cf6;border-radius:8px;padding:10px 12px}.fb.show{display:block}
+.ok{color:#34d399;font-weight:600}.bad{color:#f87171;font-weight:600}
+.score{font-size:14px;color:#94a3b8;margin:8px 0 12px}.score b{color:#8b5cf6;font-size:16px}
+.note{font-size:14px;color:#94a3b8;background:#141b2d;border:1px solid #1e293b;border-radius:10px;padding:12px 14px;margin:14px 0;line-height:1.6}
+b{color:#e2e8f0}</style></head>
+<body><header><h1>📐 Площади фигур</h1><div class="sub">Формулы площадей с рисунками и 8 задач с числовой проверкой.</div></header>
 <main>
-<h2>Формулы</h2>
+<h2>📐 Формулы</h2>
 <div class="grid">
-<div class="fcard"><b>Треугольник</b><div class="f">S = ½ah</div><div class="n">а — основание, h — высота к нему</div></div>
-<div class="fcard"><b>Прямоугольник</b><div class="f">S = ab</div><div class="n">a, b — стороны</div></div>
-<div class="fcard"><b>Квадрат</b><div class="f">S = a², d = a√2</div><div class="n">a — сторона, d — диагональ</div></div>
-<div class="fcard"><b>Трапеция</b><div class="f">S = ½(a+b)h</div><div class="n">a, b — основания, h — высота</div></div>
-<div class="fcard"><b>Параллелограмм</b><div class="f">S = ah</div><div class="n">a — основание, h — высота</div></div>
-<div class="fcard"><b>Ромб</b><div class="f">S = ½d₁d₂</div><div class="n">d₁, d₂ — диагонали</div></div>
-<div class="fcard"><b>Круг</b><div class="f">S = πR²</div><div class="n">R — радиус</div></div>
-<div class="fcard"><b>Правильный шестиугольник</b><div class="f">S = (3√3/2)a²</div><div class="n">a — сторона</div></div>
+<div class="fcard"><b>🔺 Треугольник</b><div class="f">S = ½ah</div><div class="n">а — основание, h — высота к нему</div></div>
+<div class="fcard"><b>▭ Прямоугольник</b><div class="f">S = ab</div><div class="n">a, b — стороны</div></div>
+<div class="fcard"><b>◼️ Квадрат</b><div class="f">S = a², d = a√2</div><div class="n">a — сторона, d — диагональ</div></div>
+<div class="fcard"><b>⏢ Трапеция</b><div class="f">S = ½(a+b)h</div><div class="n">a, b — основания, h — высота</div></div>
+<div class="fcard"><b>▱ Параллелограмм</b><div class="f">S = ah</div><div class="n">a — основание, h — высота</div></div>
+<div class="fcard"><b>🔷 Ромб</b><div class="f">S = ½d₁d₂</div><div class="n">d₁, d₂ — диагонали</div></div>
+<div class="fcard"><b>⭕ Круг</b><div class="f">S = πR²</div><div class="n">R — радиус</div></div>
+<div class="fcard"><b>⬡ Правильный шестиугольник</b><div class="f">S = (3√3/2)a²</div><div class="n">a — сторона</div></div>
 </div>
-<h2>Задачи</h2>
+<h2>✏️ Задачи</h2>
 <div class="score">Решено: <b id="done">0</b> из 8</div>
 <div id="tasks"></div>
 </main>
